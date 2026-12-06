@@ -7,7 +7,6 @@ export default function Layout() {
         <div className="container header-inner">
           <Link to="/" className="logo">✦ Tarot Space</Link>
           <nav className="nav">
-            <NavLink to="/" end>Главная</NavLink>
             <NavLink to="/spreads">Расклады</NavLink>
             <NavLink to="/cards">Карты</NavLink>
             <NavLink to="/history">История</NavLink>
