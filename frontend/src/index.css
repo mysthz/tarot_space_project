@@ -162,8 +162,7 @@ body::before {
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 0 24px rgba(217, 180, 91, 0.35);
-  transform: translateY(-1px);
+  box-shadow: 0 0 20px rgba(217, 180, 91, 0.3);
 }
 
 .btn-ghost {
