@@ -335,6 +335,135 @@ body::before {
   color: var(--gold-bright);
 }
 
+/* Экран гадания */
+
+.topic-switch {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 28px;
+}
+
+.topic-pill {
+  padding: 9px 18px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-dim);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: color 0.2s, border-color 0.2s, background 0.2s;
+}
+
+.topic-pill:hover {
+  color: var(--text);
+  border-color: var(--accent);
+}
+
+.topic-pill.active {
+  background: rgba(217, 180, 91, 0.12);
+  border-color: rgba(217, 180, 91, 0.6);
+  color: var(--gold-bright);
+}
+
+.reading-question {
+  display: block;
+  max-width: 560px;
+  margin-top: 20px;
+  resize: none;
+}
+
+.reading-draw {
+  margin-top: 28px;
+}
+
+.reading-cards {
+  display: flex;
+  gap: 40px;
+  justify-content: center;
+  align-items: flex-start;
+  margin-top: 48px;
+  flex-wrap: wrap;
+}
+
+.reading-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 170px;
+}
+
+/* Карта с переворотом */
+
+.flip-card {
+  width: 150px;
+  height: 244px;
+  perspective: 1000px;
+  cursor: pointer;
+}
+
+.flip-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  transform-style: preserve-3d;
+  transition: transform 0.6s cubic-bezier(0.4, 0.1, 0.2, 1);
+}
+
+.flip-card.flipped .flip-inner {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border-radius: 12px;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.flip-face--back {
+  background: linear-gradient(160deg, #2b2158, #171132);
+  border: 1px solid rgba(217, 180, 91, 0.35);
+  box-shadow: inset 0 0 0 5px rgba(12, 9, 24, 0.9), inset 0 0 0 6px rgba(217, 180, 91, 0.25);
+  color: var(--gold);
+  font-size: 1.6rem;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.flip-card:not(.flipped):hover .flip-face--back {
+  border-color: rgba(240, 212, 147, 0.8);
+  box-shadow: inset 0 0 0 5px rgba(12, 9, 24, 0.9), inset 0 0 0 6px rgba(240, 212, 147, 0.5), 0 10px 36px rgba(96, 62, 180, 0.5);
+}
+
+.flip-face--front {
+  background: linear-gradient(170deg, #241c49, #14102b);
+  border: 1px solid rgba(217, 180, 91, 0.5);
+  box-shadow: inset 0 0 0 5px rgba(12, 9, 24, 0.9), inset 0 0 0 6px rgba(217, 180, 91, 0.35);
+  transform: rotateY(180deg);
+  padding: 14px;
+}
+
+.flip-symbol {
+  font-size: 2.4rem;
+  color: var(--gold-bright);
+}
+
+.reading-position {
+  margin-top: 16px;
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
 /* Индикатор загрузки */
 
 .loader {
@@ -432,6 +561,17 @@ body::before {
   gap: 40px;
   padding: 34px 8px;
   border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
+}
+
+.spread-row:hover .spread-name {
+  color: var(--gold-bright);
+}
+
+.spread-name {
+  transition: color 0.2s;
 }
 
 .spread-info {
@@ -467,17 +607,6 @@ body::before {
   flex-shrink: 0;
 }
 
-.mini-cards--triangle {
-  display: grid;
-  grid-template-columns: repeat(2, 48px);
-  justify-items: center;
-  row-gap: 14px;
-}
-
-.mini-cards--triangle .mini-card:first-child {
-  grid-column: 1 / -1;
-}
-
 .mini-card {
   width: 48px;
   height: 78px;
@@ -497,10 +626,9 @@ body::before {
 .mini-card:nth-child(2) { transform: rotate(1.5deg); }
 .mini-card:nth-child(3) { transform: rotate(-1deg); }
 
-.mini-cards:hover .mini-card {
+.spread-row:hover .mini-card {
   border-color: rgba(240, 212, 147, 0.8);
   box-shadow: inset 0 0 0 3px rgba(12, 9, 24, 0.9), inset 0 0 0 4px rgba(240, 212, 147, 0.5), 0 6px 24px rgba(96, 62, 180, 0.45);
-  cursor: pointer;
 }
 
 /* Подвал */
