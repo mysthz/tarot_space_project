@@ -13,7 +13,6 @@ export default function LoginPage() {
               id="login"
               className="input"
               type="text"
-              placeholder="ваш логин"
               autoComplete="username"
             />
           </div>
@@ -23,7 +22,6 @@ export default function LoginPage() {
               id="password"
               className="input"
               type="password"
-              placeholder="••••••••"
               autoComplete="current-password"
             />
           </div>
