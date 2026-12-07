@@ -1,28 +1,32 @@
+import { Link } from "react-router-dom";
+
 const SPREADS = [
   {
+    id: "one_card",
     numeral: "I",
     title: "Карта дня",
     text: "Одна карта на весь день.",
-    layout: "one",
+    cards: 1,
   },
   {
+    id: "three_cards",
     numeral: "II",
     title: "Три карты",
     text: "Откуда вы пришли, где стоите и куда держите путь.",
-    layout: "row",
+    cards: 3,
   },
   {
+    id: "relationships",
     numeral: "III",
-    title: "Отношения",
+    title: "Любовь и отношения",
     text: "Ваши чувства, отношение партнёра и перспективы отношений в ближайшем будущем.",
-    layout: "triangle",
+    cards: 3,
   },
 ];
 
-function CardSchematic({ layout }) {
-  const count = layout === "one" ? 1 : 3;
+function CardSchematic({ count }) {
   return (
-    <div className={`mini-cards mini-cards--${layout}`}>
+    <div className="mini-cards">
       {Array.from({ length: count }).map((_, i) => (
         <div key={i} className="mini-card">
           <span>✦</span>
@@ -40,14 +44,14 @@ export default function SpreadsPage() {
 
       <div className="spread-list">
         {SPREADS.map((spread) => (
-          <article key={spread.title} className="spread-row">
+          <Link key={spread.id} to={`/reading/${spread.id}`} className="spread-row">
             <div className="spread-info">
               <span className="spread-numeral">{spread.numeral}</span>
               <h2 className="spread-name">{spread.title}</h2>
               <p className="spread-text">{spread.text}</p>
             </div>
-            <CardSchematic layout={spread.layout} />
-          </article>
+            <CardSchematic count={spread.cards} />
+          </Link>
         ))}
       </div>
     </div>
