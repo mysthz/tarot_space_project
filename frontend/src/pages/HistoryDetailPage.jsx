@@ -54,7 +54,7 @@ export default function HistoryDetailPage() {
           </h1>
           <div className="history-meta">
             <span>{formatReadingDate(reading.created_at)}</span>
-            <span>{TOPIC_LABELS[reading.topic] || reading.topic}</span>
+            <span className="history-topic">{TOPIC_LABELS[reading.topic] || reading.topic}</span>
           </div>
           {reading.question && (
             <p className="history-question detail-question">{reading.question}</p>

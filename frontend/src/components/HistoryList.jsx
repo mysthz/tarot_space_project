@@ -17,7 +17,7 @@ export default function HistoryList({ readings }) {
           <div className="history-info">
             <div className="history-meta">
               <span>{formatReadingDate(reading.created_at)}</span>
-              <span>{TOPIC_LABELS[reading.topic] || reading.topic}</span>
+              <span className="history-topic">{TOPIC_LABELS[reading.topic] || reading.topic}</span>
             </div>
             <h2 className="history-spread">
               {SPREAD_TITLES[reading.spread_type] || reading.spread_type}

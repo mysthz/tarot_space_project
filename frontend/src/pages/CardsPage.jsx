@@ -40,7 +40,7 @@ export default function CardsPage() {
     <div className="page">
       <h1 className="page-title">Справочник карт</h1>
       <p className="page-sub">
-        {cards ? `Полная колода — ${cards.length} карт.` : "Полная колода Таро."}
+        {cards ? `Всего ${cards.length} карт.` : "Всего 78 карт."}
       </p>
 
       {error && <div className="page-stub">{error}</div>}
