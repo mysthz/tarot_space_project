@@ -11,7 +11,7 @@ export default function HomePage() {
         </p>
         <div className="hero-actions">
           <Link to="/spreads" className="btn btn-primary">Начать гадание</Link>
-          <Link to="/cards" className="btn btn-ghost">Справочник карт</Link>
+          <Link to="/cards" className="btn btn-gold">Справочник карт</Link>
         </div>
       </section>
     </div>

@@ -150,6 +150,7 @@ body::before {
   font-size: 0.95rem;
   font-weight: 500;
   color: var(--text-dim);
+  text-decoration: none;
   cursor: pointer;
   transition: color 0.2s;
 }
@@ -200,7 +201,7 @@ body::before {
 }
 
 .btn-primary:hover:not(:disabled) {
-  box-shadow: 0 0 20px rgba(217, 180, 91, 0.3);
+  box-shadow: 0 0 30px rgba(240, 212, 147, 0.55);
 }
 
 .btn-ghost {
@@ -246,6 +247,10 @@ body::before {
   background: var(--surface);
   border: 1px dashed var(--border);
   border-radius: var(--radius);
+}
+
+.page-stub .btn {
+  margin-top: 18px;
 }
 
 /* Главная (hero) */
@@ -297,7 +302,7 @@ body::before {
 
 .btn-gold:hover {
   background: rgba(217, 180, 91, 0.18);
-  box-shadow: 0 0 22px rgba(217, 180, 91, 0.28);
+  box-shadow: 0 0 28px rgba(240, 212, 147, 0.5);
 }
 
 /* Подзаголовок страницы */

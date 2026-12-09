@@ -54,9 +54,8 @@ export default function ReadingPage() {
       <div className="page">
         <h1 className="page-title">{spread.title}</h1>
         <div className="page-stub">
-          Гадание доступно вошедшим пользователям — так расклады сохраняются в
-          вашу историю.{" "}
-          <Link to="/login" className="btn btn-primary btn-sm">Войти</Link>
+          <p>Гадание доступно вошедшим пользователям — так расклады сохраняются в вашу историю.</p>
+          <Link to="/login" className="btn btn-primary">Войти</Link>
         </div>
       </div>
     );

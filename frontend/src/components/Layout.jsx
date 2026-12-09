@@ -24,13 +24,13 @@ export default function Layout() {
             {user ? (
               <>
                 <span className="user-chip">✦ {user.name}</span>
-                <button className="btn btn-ghost btn-sm" onClick={handleLogout}>
+                <button className="btn-text" onClick={handleLogout}>
                   Выйти
                 </button>
               </>
             ) : (
               <>
-                <Link to="/login" className="btn btn-ghost btn-sm">Войти</Link>
+                <Link to="/login" className="btn-text">Войти</Link>
                 <Link to="/register" className="btn btn-primary btn-sm">Регистрация</Link>
               </>
             )}
