@@ -213,7 +213,10 @@ async def get_profile(current_user: User = Depends(get_current_user)):
 async def update_profile(data: UserUpdate, current_user: User = Depends(get_current_user), db: AsyncSession = Depends(get_db)):
     if data.name:
         current_user.name = data.name
-    if data.login:
+    if data.login and data.login != current_user.login:
+        existing = await db.execute(select(User).where(User.login == data.login))
+        if existing.scalar_one_or_none():
+            raise HTTPException(status_code=400, detail="Этот логин уже занят")
         current_user.login = data.login
     await db.commit()
     await db.refresh(current_user)
@@ -244,7 +247,7 @@ async def get_card_detail(card_id: int, db: AsyncSession = Depends(get_db)):
 SPREAD_POSITIONS = {
     "one_card": ["Карта дня"],
     "three_cards": ["Прошлое", "Настоящее", "Будущее"],
-    "relationships": ["Ваши чувства", "Отношение партнера", "Перспективы отношений"]
+    "relationships": ["Ваши чувства", "Отношение партнера", "Перспективы"]
 }
 
 @app.post("/api/readings", response_model=ReadingResponse)
