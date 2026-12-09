@@ -2,21 +2,7 @@ import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { api } from "../api/client";
 import { useAuth } from "../context/AuthContext";
-
-const SPREADS = {
-  one_card: {
-    title: "Карта дня",
-    positions: ["Карта дня"],
-  },
-  three_cards: {
-    title: "Три карты",
-    positions: ["Прошлое", "Настоящее", "Будущее"],
-  },
-  relationships: {
-    title: "Любовь и отношения",
-    positions: ["Ваши чувства", "Отношение партнера", "Перспективы"],
-  },
-};
+import { SPREAD_TITLES, SPREAD_POSITIONS } from "../constants";
 
 const TOPICS = [
   { id: "love", label: "Любовь и отношения" },
@@ -27,7 +13,9 @@ const TOPICS = [
 export default function ReadingPage() {
   const { spreadType } = useParams();
   const { user } = useAuth();
-  const spread = SPREADS[spreadType];
+  const spread = SPREAD_TITLES[spreadType]
+    ? { title: SPREAD_TITLES[spreadType], positions: SPREAD_POSITIONS[spreadType] }
+    : null;
   const isRelationships = spreadType === "relationships";
 
   const [topic, setTopic] = useState("love");

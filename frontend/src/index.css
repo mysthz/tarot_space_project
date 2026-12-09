@@ -409,6 +409,9 @@ body::before {
   gap: 40px;
   padding: 26px 8px;
   border-bottom: 1px solid var(--border);
+  text-decoration: none;
+  color: inherit;
+  cursor: pointer;
 }
 
 .history-spread {
@@ -444,6 +447,61 @@ body::before {
   padding-left: 12px;
   border-left: 2px solid rgba(217, 180, 91, 0.5);
   color: var(--text-dim);
+}
+
+.mini-card--preview {
+  position: relative;
+  overflow: hidden;
+}
+
+.mini-card--preview img {
+  position: absolute;
+  inset: 3px;
+  width: calc(100% - 6px);
+  height: calc(100% - 6px);
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.back-link {
+  display: inline-block;
+  margin-bottom: 18px;
+  color: var(--text-dim);
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.back-link:hover {
+  color: var(--gold-bright);
+}
+
+.detail-question {
+  margin-top: 16px;
+  max-width: 560px;
+}
+
+.detail-card {
+  position: relative;
+  width: 150px;
+  height: 244px;
+  border-radius: 12px;
+  background: linear-gradient(170deg, #241c49, #14102b);
+  border: 1px solid rgba(217, 180, 91, 0.5);
+  box-shadow: inset 0 0 0 5px rgba(12, 9, 24, 0.9), inset 0 0 0 6px rgba(217, 180, 91, 0.35);
+  overflow: hidden;
+}
+
+.detail-card img {
+  position: absolute;
+  inset: 6px;
+  width: calc(100% - 12px);
+  height: calc(100% - 12px);
+  object-fit: cover;
+  border-radius: 8px;
+}
+
+.detail-card.is-reversed img {
+  transform: rotate(180deg);
 }
 
 /* Экран гадания */
@@ -616,17 +674,6 @@ body::before {
   animation: fade-in 0.5s ease;
 }
 
-.reading-summary h2 {
-  font-family: var(--font-display);
-  font-size: 1.5rem;
-  color: var(--gold-bright);
-}
-
-.reading-summary p {
-  margin-top: 10px;
-  color: var(--text-dim);
-}
-
 @keyframes fade-in {
   from {
     opacity: 0;
@@ -636,6 +683,17 @@ body::before {
     opacity: 1;
     transform: translateY(0);
   }
+}
+
+.reading-summary h2 {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  color: var(--gold-bright);
+}
+
+.reading-summary p {
+  margin-top: 10px;
+  color: var(--text-dim);
 }
 
 /* Индикатор загрузки */

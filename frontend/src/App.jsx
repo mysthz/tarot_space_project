@@ -7,6 +7,7 @@ import RegisterPage from "./pages/RegisterPage";
 import CardsPage from "./pages/CardsPage";
 import ReadingPage from "./pages/ReadingPage";
 import HistoryPage from "./pages/HistoryPage";
+import HistoryDetailPage from "./pages/HistoryDetailPage";
 import NotFoundPage from "./pages/NotFoundPage";
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
         <Route path="/cards" element={<CardsPage />} />
         <Route path="/reading/:spreadType" element={<ReadingPage />} />
         <Route path="/history" element={<HistoryPage />} />
+        <Route path="/history/:id" element={<HistoryDetailPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
     </Routes>
