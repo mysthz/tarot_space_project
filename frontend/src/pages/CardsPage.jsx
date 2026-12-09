@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { api } from "../api/client";
 
 const SUITS = [
@@ -61,7 +62,7 @@ export default function CardsPage() {
           {filtered.length > 0 ? (
             <div className="catalog-grid">
               {filtered.map((card) => (
-                <article key={card.id} className="catalog-tile">
+                <Link key={card.id} to={`/cards/${card.id}`} className="catalog-tile">
                   <div className="catalog-card">
                     <span>✦</span>
                     <img
@@ -72,7 +73,7 @@ export default function CardsPage() {
                   </div>
                   <h2 className="catalog-name">{card.name}</h2>
                   <span className="catalog-group">{cardGroup(card.name)}</span>
-                </article>
+                </Link>
               ))}
             </div>
           ) : (
