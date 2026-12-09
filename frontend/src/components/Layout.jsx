@@ -23,7 +23,7 @@ export default function Layout() {
           <div className="header-auth">
             {user ? (
               <>
-                <span className="user-chip">✦ {user.name}</span>
+                <Link to="/profile" className="user-chip">✦ {user.name}</Link>
                 <button className="btn-text" onClick={handleLogout}>
                   Выйти
                 </button>

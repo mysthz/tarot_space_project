@@ -56,13 +56,25 @@ export function AuthProvider({ children }) {
     [login]
   );
 
+  const updateProfile = useCallback(async (name, loginValue) => {
+    const updated = await api("/users/me", {
+      method: "PUT",
+      auth: true,
+      body: { name, login: loginValue },
+    });
+    setUser(updated);
+    return updated;
+  }, []);
+
   const logout = useCallback(() => {
     clearToken();
     setUser(null);
   }, []);
 
   return (
-    <AuthContext.Provider value={{ user, ready, login, register, logout }}>
+    <AuthContext.Provider
+      value={{ user, ready, login, register, logout, updateProfile }}
+    >
       {children}
     </AuthContext.Provider>
   );
